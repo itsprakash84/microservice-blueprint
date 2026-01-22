@@ -57,6 +57,9 @@ yarn-error.log*
 package-lock.json
 .npm/
 
+# External project symlink (users create this themselves)
+api-linter
+
 # Test files
 test-api.yaml
 *.test.yaml

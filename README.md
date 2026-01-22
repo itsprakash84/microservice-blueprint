@@ -63,24 +63,48 @@ Interactive Bash/Python tool to generate new microservices with:
 
 - **Java 21** (JDK)
 - **Maven 3.8+**
+- **Node.js 18+** (for OpenAPI validation)
 - **Python 3** (for service generator)
 - **PyYAML** (install: `pip3 install pyyaml`)
 
-### Build the Framework
+### Initial Setup
 
-```bash
-# Clone the repository
-git clone <repository-url>
-cd microservice-blueprint
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/itsprakash84/microservice-blueprint.git
+   cd microservice-blueprint
+   ```
 
-# Build all modules
-mvn clean install
-```
+2. **Set up API Linter** (for OpenAPI validation)
+   
+   The framework uses an external [api-linter](https://github.com/itsprakash84/api-linter) for OpenAPI validation. You have two options:
+   
+   **Option A: Clone and symlink** (Recommended for development)
+   ```bash
+   # Clone api-linter next to this project
+   cd ..
+   git clone https://github.com/itsprakash84/api-linter.git
+   cd microservice-blueprint
+   
+   # Create symlink
+   ln -s ../api-linter api-linter
+   ```
+   
+   **Option B: npm install** (Alternative)
+   ```bash
+   npm install
+   ```
 
-This builds:
-- `blueprint-parent` - Available as parent POM
-- `blueprint-starter` - Available as dependency
-- `example-service` - Reference implementation
+3. **Build the Framework**
+   ```bash
+   # Build all modules
+   mvn clean install
+   ```
+
+   This builds:
+   - `blueprint-parent` - Available as parent POM
+   - `blueprint-starter` - Available as dependency
+   - `example-service` - Reference implementation
 
 ## 📦 Generate a New Service
 
