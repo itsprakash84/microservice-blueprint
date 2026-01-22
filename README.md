@@ -817,6 +817,26 @@ kubectl create deployment user-service --image=user-service:1.0.0 --dry-run=clie
 kubectl create service clusterip user-service --tcp=8080:8080 --dry-run=client -o yaml > k8s-service.yaml
 ```
 
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 👤 Author
+
+**Sathya Prakash**
+- GitHub: [@itsprakash84](https://github.com/itsprakash84)
+- Email: itsprakash84@gmail.com
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/itsprakash84/microservice-blueprint/issues).
+
+## ⭐ Show Your Support
+
+Give a ⭐️ if this project helped you build better microservices!
+
 ## 🤝 Contributing
 
 1. Follow the established patterns in `blueprint-starter`
