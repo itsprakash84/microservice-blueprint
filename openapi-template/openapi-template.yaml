@@ -1,0 +1,503 @@
+openapi: 3.0.3
+info:
+  title: Blueprint Microservice API
+  description: |
+    Standard API template for Blueprint microservices.
+    
+    ## Common Features
+    - JWT Bearer authentication
+    - Correlation ID tracking via X-Correlation-ID header
+    - Standardized error responses
+    - OpenTelemetry distributed tracing
+    
+  version: 1.0.0
+  contact:
+    name: Platform Engineering
+    email: platform@enterprise.com
+
+servers:
+  - url: http://localhost:8080
+    description: Local development server
+  - url: https://api-dev.enterprise.com
+    description: Development environment
+  - url: https://api-staging.enterprise.com
+    description: Staging environment
+  - url: https://api.enterprise.com
+    description: Production environment
+
+security:
+  - bearerAuth: []
+
+tags:
+  - name: Health
+    description: Health check and readiness endpoints
+  - name: Example
+    description: Example API operations (replace with your domain)
+
+paths:
+  /actuator/health:
+    get:
+      tags:
+        - Health
+      summary: Health check endpoint
+      description: Returns the health status of the service
+      operationId: getHealth
+      security: []
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+
+  /api/v1/example:
+    get:
+      tags:
+        - Example
+      summary: List example resources
+      description: Retrieve a list of example resources (replace with your domain)
+      operationId: listExamples
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - name: page
+          in: query
+          description: Page number (0-indexed)
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          description: Page size
+          required: false
+          schema:
+            type: integer
+            format: int32
+            default: 20
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationIdHeader'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleListResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    post:
+      tags:
+        - Example
+      summary: Create example resource
+      description: Create a new example resource (replace with your domain)
+      operationId: createExample
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExampleRequest'
+      responses:
+        '201':
+          description: Resource created successfully
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationIdHeader'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+  /api/v1/example/{id}:
+    get:
+      tags:
+        - Example
+      summary: Get example resource by ID
+      description: Retrieve a specific example resource by its ID
+      operationId: getExampleById
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - name: id
+          in: path
+          description: Resource ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationIdHeader'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    put:
+      tags:
+        - Example
+      summary: Update example resource
+      description: Update an existing example resource
+      operationId: updateExample
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - name: id
+          in: path
+          description: Resource ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExampleRequest'
+      responses:
+        '200':
+          description: Resource updated successfully
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationIdHeader'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExampleResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+    delete:
+      tags:
+        - Example
+      summary: Delete example resource
+      description: Delete an example resource by ID
+      operationId: deleteExample
+      parameters:
+        - $ref: '#/components/parameters/CorrelationIdHeader'
+        - name: id
+          in: path
+          description: Resource ID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Resource deleted successfully
+          headers:
+            X-Correlation-ID:
+              $ref: '#/components/headers/CorrelationIdHeader'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: JWT token for authentication
+
+  parameters:
+    CorrelationIdHeader:
+      name: X-Correlation-ID
+      in: header
+      description: Correlation ID for request tracing
+      required: false
+      schema:
+        type: string
+        format: uuid
+
+  headers:
+    CorrelationIdHeader:
+      description: Correlation ID for request tracing
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    # Health Response
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [UP, DOWN, OUT_OF_SERVICE, UNKNOWN]
+        components:
+          type: object
+          additionalProperties:
+            type: object
+
+    # Example Domain Models (replace with your domain)
+    ExampleRequest:
+      type: object
+      required:
+        - name
+        - description
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          description: Name of the resource
+          example: "Example Resource"
+        description:
+          type: string
+          minLength: 1
+          maxLength: 500
+          description: Description of the resource
+          example: "This is an example resource"
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, PENDING]
+          default: ACTIVE
+          description: Status of the resource
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+          description: Additional metadata as key-value pairs
+
+    ExampleResponse:
+      type: object
+      required:
+        - id
+        - name
+        - description
+        - status
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        name:
+          type: string
+          description: Name of the resource
+          example: "Example Resource"
+        description:
+          type: string
+          description: Description of the resource
+          example: "This is an example resource"
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, PENDING]
+          description: Status of the resource
+        metadata:
+          type: object
+          additionalProperties:
+            type: string
+          description: Additional metadata as key-value pairs
+        createdAt:
+          type: string
+          format: date-time
+          description: Creation timestamp
+          example: "2026-01-22T10:00:00Z"
+        updatedAt:
+          type: string
+          format: date-time
+          description: Last update timestamp
+          example: "2026-01-22T10:00:00Z"
+
+    ExampleListResponse:
+      type: object
+      required:
+        - content
+        - page
+        - totalElements
+        - totalPages
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/ExampleResponse'
+        page:
+          type: integer
+          format: int32
+          description: Current page number (0-indexed)
+          example: 0
+        size:
+          type: integer
+          format: int32
+          description: Page size
+          example: 20
+        totalElements:
+          type: integer
+          format: int64
+          description: Total number of elements
+          example: 100
+        totalPages:
+          type: integer
+          format: int32
+          description: Total number of pages
+          example: 5
+
+    # Standard Error Response
+    ErrorResponse:
+      type: object
+      required:
+        - timestamp
+        - status
+        - error
+        - message
+        - path
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+          description: Error timestamp
+          example: "2026-01-22T10:00:00Z"
+        status:
+          type: integer
+          format: int32
+          description: HTTP status code
+          example: 400
+        error:
+          type: string
+          description: Error type
+          example: "Bad Request"
+        message:
+          type: string
+          description: Error message
+          example: "Invalid input provided"
+        path:
+          type: string
+          description: Request path
+          example: "/api/v1/example"
+        correlationId:
+          type: string
+          format: uuid
+          description: Correlation ID for tracing
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        validationErrors:
+          type: array
+          description: List of validation errors (if applicable)
+          items:
+            $ref: '#/components/schemas/ValidationError'
+        metadata:
+          type: object
+          additionalProperties: true
+          description: Additional error metadata
+
+    ValidationError:
+      type: object
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+          description: Field name that failed validation
+          example: "name"
+        message:
+          type: string
+          description: Validation error message
+          example: "must not be blank"
+        rejectedValue:
+          description: The value that was rejected
+          example: ""
+
+  responses:
+    BadRequest:
+      description: Bad Request - Invalid input
+      headers:
+        X-Correlation-ID:
+          $ref: '#/components/headers/CorrelationIdHeader'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Unauthorized:
+      description: Unauthorized - Authentication required
+      headers:
+        X-Correlation-ID:
+          $ref: '#/components/headers/CorrelationIdHeader'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    Forbidden:
+      description: Forbidden - Insufficient permissions
+      headers:
+        X-Correlation-ID:
+          $ref: '#/components/headers/CorrelationIdHeader'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    NotFound:
+      description: Not Found - Resource not found
+      headers:
+        X-Correlation-ID:
+          $ref: '#/components/headers/CorrelationIdHeader'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+    InternalServerError:
+      description: Internal Server Error
+      headers:
+        X-Correlation-ID:
+          $ref: '#/components/headers/CorrelationIdHeader'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'

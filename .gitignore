@@ -1,0 +1,62 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Generated
+generated/
+generated-sources/
+generated-test-sources/
+
+# Test
+*.class
+*.jar
+!blueprint-starter/src/test/resources/*.jar
+
+# Docker
+.dockerignore
+
+# Misc
+*.ipr
+*.iws
+*.bak
+*.tmp
+*.swp
+
+# Node.js / npm
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+.npm/
+
+# Test files
+test-api.yaml
+*.test.yaml

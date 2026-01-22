@@ -1,0 +1,17 @@
+{
+  "name": "microservice-blueprint",
+  "version": "1.0.0",
+  "description": "Enterprise microservice framework for Spring Boot applications with API validation",
+  "scripts": {
+    "validate-openapi": "api-lint",
+    "postinstall": "echo '✅ API Linter installed. Run npm run validate-openapi <file.yaml>'"
+  },
+  "dependencies": {
+    "api-linter": "file:../api-linter"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "Platform Engineering",
+  "license": "MIT"
+}

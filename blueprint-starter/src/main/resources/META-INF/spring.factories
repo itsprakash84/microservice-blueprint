@@ -1,0 +1,8 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.enterprise.blueprint.starter.config.BlueprintAutoConfiguration,\
+com.enterprise.blueprint.starter.security.SecurityConfiguration,\
+com.enterprise.blueprint.starter.actuator.ActuatorConfiguration,\
+com.enterprise.blueprint.starter.exception.GlobalExceptionHandler,\
+com.enterprise.blueprint.starter.logging.CorrelationIdFilter,\
+com.enterprise.blueprint.starter.observability.ObservabilityConfiguration,\
+com.enterprise.blueprint.starter.openapi.OpenApiConfiguration
